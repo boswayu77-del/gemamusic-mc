@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "gemamusicmc",
+  "version": "${version}",
+  "name": "GemaMusic MC",
+  "description": "In-game YouTube Music player mod powered by the GemaMusic InnerTube engine and pure-Java OpenAL streaming (PC and Zalith Launcher ready).",
+  "authors": [
+    "SinjuL / Wayu (@wayugtg)"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.gemamusic.mc.GemaMusicClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
