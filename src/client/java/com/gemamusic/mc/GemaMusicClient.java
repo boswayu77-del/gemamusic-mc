@@ -81,6 +81,7 @@ public final class GemaMusicClient implements ClientModInitializer {
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            player.tickOnClientThread();
             while (openPlayerKey.consumeClick()) {
                 client.setScreen(new GemaMusicScreen());
             }

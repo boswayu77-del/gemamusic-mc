@@ -272,7 +272,9 @@ public final class GemaMusicScreen extends Screen {
         int infoY = panelY + panelH - 48;
         String volText = "Vol " + Math.round(GemaConfig.get().volume * 100.0f) + "%";
         String nowText;
-        if (current != null && player.getState() != OpenAlMusicPlayer.State.IDLE) {
+        if (player.getState() == OpenAlMusicPlayer.State.ERROR || player.getState() == OpenAlMusicPlayer.State.LOADING) {
+            nowText = player.getStatusMessage();
+        } else if (current != null && player.getState() != OpenAlMusicPlayer.State.IDLE) {
             String time = Track.formatDuration(player.getElapsedSeconds())
                 + "/" + Track.formatDuration(player.getDurationSeconds());
             nowText = ellipsize(current.getTitle() + " - " + current.getArtist(), 36) + "  " + time;
