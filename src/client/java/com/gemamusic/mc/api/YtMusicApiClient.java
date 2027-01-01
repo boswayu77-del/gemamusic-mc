@@ -478,11 +478,11 @@ public final class YtMusicApiClient {
             }
             if (cols.size() > 1) {
                 String second = extractRunsText(cols.get(1));
-                String[] parts = second.split("\s*[\u2022|]\s*");
+                String[] parts = second.split("\\s*[\\u2022|]\\s*");
                 for (String p : parts) {
                     String trimmed = p.trim();
                     if (trimmed.isEmpty()) continue;
-                    if (trimmed.matches("^\d{1,2}:\d{2}(:\d{2})?$")) {
+                    if (trimmed.matches("^\\d{1,2}:\\d{2}(:\\d{2})?$")) {
                         durationText = trimmed;
                     } else if (artist.isEmpty() && !trimmed.equalsIgnoreCase("Song") && !trimmed.equalsIgnoreCase("Video")) {
                         artist = trimmed;
@@ -618,10 +618,8 @@ public final class YtMusicApiClient {
             .header("User-Agent", userAgent)
             .GET();
         if (apiKeyHeader != null && !apiKeyHeader.isBlank() && apiKeyValue != null && !apiKeyValue.isBlank()) {
-            String cleanHeader = apiKeyHeader.replaceAll("[
-]", "").trim();
-            String cleanValue = apiKeyValue.replaceAll("[
-]", "").trim();
+            String cleanHeader = apiKeyHeader.replaceAll("[\\r\\n]", "").trim();
+            String cleanValue = apiKeyValue.replaceAll("[\\r\\n]", "").trim();
             if (!cleanHeader.isEmpty() && !cleanValue.isEmpty()) {
                 builder.header(cleanHeader, cleanValue);
             }
@@ -669,7 +667,7 @@ public final class YtMusicApiClient {
 
     private static String sanitizeQuery(String raw) {
         if (raw == null) return "";
-        String cleaned = raw.replaceAll("[\p{Cntrl}]", " ").trim();
+        String cleaned = raw.replaceAll("[\\p{Cntrl}]", " ").trim();
         return cleaned.length() > 120 ? cleaned.substring(0, 120) : cleaned;
     }
 

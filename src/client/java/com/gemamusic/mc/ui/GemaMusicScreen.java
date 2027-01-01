@@ -212,7 +212,7 @@ public final class GemaMusicScreen extends Screen {
         lastQuery = query;
         showingQueue = false;
         searching = true;
-        searchNotice = "Mencari "" + query + "" di YTMusic...";
+        searchNotice = "Mencari \"" + query + "\" di YTMusic...";
 
         CompletableFuture.supplyAsync(() -> GemaMusicClient.getApiClient().searchTracks(query, 20))
             .thenAccept(results -> {
